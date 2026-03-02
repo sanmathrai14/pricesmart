@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Results for "{{ product }}"</h2>
+
+    <ul>
+        {% for p in prices %}
+            <li><b>{{ p.site }}</b> – ₹{{ p.price }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <p class="recommendation">{{ recommendation }}</p>
+
+    <a href="/dashboard">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Dashboard</h2>
+    <p>Logged in as <b>{{ session.user }}</b></p>
+
+    <form method="post" action="/search" class="search-form">
+        <input class="search-input" name="product" placeholder="Search product" required>
+        <button class="search-btn">Search</button>
+    </form>
+
+    <hr>
+
+<h3>Search History</h3>
+
+{% if history %}
+    <ul>
+        {% for h in history %}
+            <li>{{ h.product }}</li>
+        {% endfor %}
+    </ul>
+
+    <button class="save-btn" onclick="location.href='/clear-history'">
+        Clear History
+    </button>
+{% else %}
+    <p>No searches yet</p>
+{% endif %}
+
+    <button class="logout" onclick="location.href='/logout'">Logout</button>
+</div>
+
+</body>
+</html>
